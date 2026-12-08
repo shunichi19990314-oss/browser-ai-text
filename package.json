@@ -1,0 +1,1 @@
+{"description":"On-device text generation with a real 135M-parameter LLM (SmolLM2) in the browser via Transformers.js — streaming chat, sampling controls, no server, no upload.","license":"MIT","name":"browser-ai-text","scripts":{"test":"node --test tests/*.test.js"},"type":"module","version":"1.0.0"}
