@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Browser AI Text</title>
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1 id="title">Browser AI Text</h1>
+      <p id="subtitle" class="subtitle"></p>
+    </div>
+    <button id="langToggle" type="button" class="lang">日本語</button>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="modelHeading">Neural model</h2>
+      <p id="modelDesc"></p>
+      <div class="model-row">
+        <button id="loadModelBtn" type="button" class="primary">Load model</button>
+        <button id="demoModeBtn" type="button">Use demo mode</button>
+        <span id="modeBadge" class="badge" hidden>DEMO</span>
+      </div>
+      <p id="modelStatus" class="status"></p>
+      <div id="loadProgress" class="progress" hidden>
+        <div id="loadProgressBar" class="progress-bar"></div>
+      </div>
+      <p id="loadProgressLabel" class="status"></p>
+      <p id="privacyNote" class="note"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="presetHeading">Assistant style</h2>
+      <div id="presetChips" class="chips"></div>
+      <h2 id="settingsHeading">Generation settings</h2>
+      <div class="settings">
+        <label><span id="temperatureLabel">Temperature</span>
+          <input id="temperatureInput" type="range" min="0" max="1.5" step="0.05" value="0.7" />
+          <output id="temperatureInputValue">0.70</output>
+        </label>
+        <label><span id="topPLabel">Top-p</span>
+          <input id="topPInput" type="range" min="0.05" max="1" step="0.05" value="0.9" />
+          <output id="topPInputValue">0.90</output>
+        </label>
+        <label><span id="maxTokensLabel">Max new tokens</span>
+          <input id="maxTokensInput" type="range" min="16" max="512" step="16" value="128" />
+          <output id="maxTokensInputValue">128</output>
+        </label>
+      </div>
+      <h2 id="sampleHeading">Try one</h2>
+      <div id="samplePrompts" class="samples"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="chatHeading">Chat</h2>
+      <div id="chatLog" class="chat-log" aria-live="polite"></div>
+      <p id="chatStatus" class="status"></p>
+      <div class="composer">
+        <input id="promptInput" type="text" maxlength="2000" autocomplete="off" />
+        <button id="sendBtn" type="button" class="primary">Send</button>
+        <button id="stopBtn" type="button" disabled>Stop</button>
+      </div>
+      <div class="actions">
+        <button id="clearBtn" type="button">Clear chat</button>
+        <button id="exportMdBtn" type="button">Export .md</button>
+        <button id="exportJsonBtn" type="button">Export .json</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="howHeading">How it works</h2>
+      <div id="howBody"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>SmolLM2-135M-Instruct · Apache-2.0 (Hugging Face) · Runs 100% in your browser · <a href="https://github.com/shunichi19990314-oss/browser-ai-text">Source on GitHub</a></p>
+  </footer>
+
+  <script type="module" src="app.js?v=1"></script>
+</body>
+</html>
